@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bisma English Quiz Jury’s Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="app-css">
+:root{--bg:#EEF3FB;--surface:#FFFFFF;--ink:#14213D;--muted:#5B6785;--line:#D3DCEE;--brand:#2F4BDB;--on-brand:#FFFFFF;--gold:#F2B31B;--on-gold:#3B2A00;--x:#2F4BDB;--o:#D6451F;--done:#E3EBF7;
+--head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1630;--surface:#17213F;--ink:#EAF0FF;--muted:#A3AFD0;--line:#2A3760;--brand:#7C93FF;--on-brand:#0E1630;--gold:#F6C244;--on-gold:#2B1E00;--x:#8FA3FF;--o:#FF8A66;--done:#1F2B52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1630;--surface:#17213F;--ink:#EAF0FF;--muted:#A3AFD0;--line:#2A3760;--brand:#7C93FF;--on-brand:#0E1630;--gold:#F6C244;--on-gold:#2B1E00;--x:#8FA3FF;--o:#FF8A66;--done:#1F2B52;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 36px}
+h1{margin:0;font:800 clamp(1.9rem,5vw,3rem)/1.02 var(--head);letter-spacing:-.02em}
+h1 span{display:block;font-weight:600;color:var(--brand);font-size:.62em;letter-spacing:0;margin-top:4px}
+.lead{margin:10px 0 0;color:var(--muted);max-width:60ch}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0 16px}
+.tab{display:flex;flex-direction:column;text-align:left;padding:12px 16px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;transition:background .15s,border-color .15s}
+.tab b{font:800 1.12rem var(--head)}
+.tab small{color:var(--muted);font-size:.8rem}
+.tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tab[aria-selected=true] small{color:inherit;opacity:.85}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.rail{display:flex;flex-wrap:wrap;gap:16px 28px;padding-bottom:16px;margin-bottom:16px;border-bottom:1.5px solid var(--line)}
+.lbl{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;padding:7px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;line-height:1.2;transition:background .15s,border-color .15s}
+.chip small{font-weight:400;font-size:.74rem;color:var(--muted)}
+.chip.lt{width:44px;height:44px;align-items:center;justify-content:center;padding:0}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.chip.on small{color:inherit;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.bar h2{margin:0;font:800 1.45rem var(--head);margin-right:auto}
+.meta{color:var(--muted);font-weight:600}
+.ghost{padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:600}
+.ghost:hover{border-color:var(--brand)}
+.hint{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.coin{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--on-gold);font:800 1.9rem var(--head);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),inset 0 0 0 7px rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:118px;padding:14px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+.card strong{font:800 1.55rem/1.1 var(--head);overflow-wrap:anywhere}
+.card em,.qt em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--done);padding:2px 9px;border-radius:99px;align-self:flex-start}
+.n{position:absolute;top:10px;right:12px;color:var(--muted);font-weight:700;font-size:.85rem}
+.done{background:var(--done);opacity:.6}
+.done strong,.done .qt,.done .q{text-decoration:line-through}
+.list{display:grid;gap:8px}
+.row-q{position:relative;display:grid;grid-template-columns:30px 1fr minmax(150px,32%);gap:6px 14px;align-items:center;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px}
+.row-q .n{position:static;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--done)}
+.qt{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ans{font:800 1.12rem var(--head);color:var(--brand)}
+.ans i{font-style:normal;color:var(--muted);margin:0 .35em;font-weight:400}
+.hide .ans{filter:blur(8px);user-select:none}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{position:relative;display:flex;flex-direction:column;gap:6px;min-height:156px;padding:12px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);transition:background .15s,border-color .15s}
+.cell em{align-self:flex-start;max-width:calc(100% - 34px);font-style:normal;font-size:clamp(.9rem,1.5vw,1.2rem);font-weight:800;line-height:1.2;color:var(--on-gold);background:var(--gold);padding:3px 11px;border-radius:9px}
+.cell .q{font-size:.9rem;line-height:1.35;flex:1}
+.cell .ans{font-size:1.05rem}
+.tag{position:absolute;top:6px;right:11px;font:800 1.7rem var(--head)}
+.cell.x{border-color:var(--x);background:color-mix(in srgb,var(--x) 11%,var(--surface))}
+.cell.o{border-color:var(--o);background:color-mix(in srgb,var(--o) 11%,var(--surface))}
+.cell.x .tag{color:var(--x)}.cell.o .tag{color:var(--o)}
+footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.row-q{grid-template-columns:30px 1fr}.row-q .ans{grid-column:2}.panel{padding:14px}}
+@media (max-width:400px){.board{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+html,body{height:100%;overflow:hidden}
+.wrap{height:100%;max-width:none;display:flex;flex-direction:column;gap:10px;padding:10px 14px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}
+h1{font-size:clamp(1.15rem,2.6vw,1.7rem)}
+h1 span{display:inline;font-size:.7em;margin:0 0 0 .4em}
+.lead{display:none}
+.tabs{margin:0;grid-template-columns:repeat(3,auto);gap:8px}
+.tab{padding:7px 14px;border-radius:12px}
+.tab b{font-size:1rem}.tab small{font-size:.72rem}
+#app{flex:1;min-height:0;display:flex}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 14px;border-radius:16px;overflow:auto}
+.rail{gap:8px 20px;padding-bottom:10px;margin-bottom:10px}
+.lbl{margin-bottom:3px;font-size:.78rem}
+.chip{padding:4px 11px;border-radius:10px;font-size:.9rem}
+.chip.lt{width:34px;height:34px;padding:0}
+.bar{margin-bottom:8px;gap:8px 12px}
+.bar h2{font-size:1.15rem;margin-right:0}
+.hint{margin:0 auto 0 0;font-size:.8rem;color:var(--muted)}
+.coin{width:38px;height:38px;font-size:1.3rem;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35),inset 0 0 0 5px rgba(0,0,0,.12)}
+.grid,.list,.board{flex:1 0 auto;grid-auto-rows:minmax(min-content,1fr)}
+.grid{grid-template-columns:repeat(5,1fr);gap:10px}
+.list{gap:6px}.board{gap:8px}
+.card{min-height:0;padding:10px}
+.card strong{font-size:clamp(1.05rem,2.4vw,1.9rem)}
+.row-q{padding:4px 12px;min-height:0}
+.qt{flex-direction:row;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.row-q .q{font-size:clamp(.82rem,1.5vw,1.05rem);line-height:1.25}
+.row-q .ans{font-size:clamp(.95rem,1.6vw,1.2rem)}
+.cell{min-height:0;padding:8px 10px;gap:3px}
+.cell .q{font-size:clamp(.7rem,1.1vw,.88rem);line-height:1.25}
+.cell .ans{font-size:clamp(.85rem,1.3vw,1.05rem)}
+footer{margin:0;font-size:.72rem;line-height:1}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.hint,.tab small{display:none}.bar h2{margin-right:auto}.tabs{width:100%;grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.panel{background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+:root[data-tab=wg]{--bg:#D9F2EC;--line:#B3DDD3;--brand:#0F766E;--done:#CDEAE3}
+:root[data-tab=ab]{--bg:#FFEFC2;--line:#E9D28E;--brand:#B45309;--done:#FAE3A6}
+:root[data-tab=tt]{--bg:#E4E0FF;--line:#C7C0F3;--brand:#4C3FD0;--done:#D7D2F8}
+@media (prefers-color-scheme:dark){
+:root[data-tab=wg]:not([data-theme=light]){--bg:#0A2827;--surface:#103836;--line:#1F5551;--brand:#5EEAD4;--done:#18504B}
+:root[data-tab=ab]:not([data-theme=light]){--bg:#2B1F07;--surface:#3A2B0B;--line:#5C4512;--brand:#FBBF24;--done:#4D3910}
+:root[data-tab=tt]:not([data-theme=light]){--bg:#19153D;--surface:#231E54;--line:#3B3482;--brand:#A9A4FF;--done:#302A70}
+}
+:root[data-tab=wg][data-theme=dark]{--bg:#0A2827;--surface:#103836;--line:#1F5551;--brand:#5EEAD4;--done:#18504B}
+:root[data-tab=ab][data-theme=dark]{--bg:#2B1F07;--surface:#3A2B0B;--line:#5C4512;--brand:#FBBF24;--done:#4D3910}
+:root[data-tab=tt][data-theme=dark]{--bg:#19153D;--surface:#231E54;--line:#3B3482;--brand:#A9A4FF;--done:#302A70}
+header .ghost{background:var(--surface)}
+html{-webkit-text-size-adjust:100%}
+body{font-size:1rem}
+@media (min-width:1200px){html{font-size:17px}}
+@media (min-width:1600px){html{font-size:20px}}
+@media (min-width:2200px){html{font-size:26px}}
+.wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.rail>div{min-width:0;max-width:100%}
+@media (min-width:720px){.board{grid-template-columns:repeat(4,1fr)}}
+.cell .q{font-size:clamp(.78rem,1.1vw,.95rem)}
+@media (max-width:700px){
+header{gap:8px 12px}
+h1{margin-right:auto}
+header .ghost{order:2}
+.tabs{order:3}
+.rail{gap:8px}
+.rail>div{width:100%}
+.rail .row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.rail .chip{flex:0 0 auto}
+.panel{padding:10px}
+.bar h2{font-size:1.05rem}
+.meta{font-size:.85rem}
+.tab{padding:6px 8px;text-align:center;align-items:center}
+.tab b{font-size:.9rem}
+}
+@media (max-height:520px){footer{display:none}h1 span,.tab small{display:none}.rail{padding-bottom:6px;margin-bottom:6px}}
+@media (pointer:coarse){.chip.lt{width:40px;height:40px}.ghost{padding:8px 12px}}
+:root{--bgi:radial-gradient(circle at 12% 8%,var(--glow,transparent),transparent 45%),radial-gradient(circle at 90% 95%,var(--glow,transparent),transparent 40%),linear-gradient(135deg,var(--g1,var(--bg)),var(--g2,var(--bg)) 55%,var(--g3,var(--bg)))}
+body{background:var(--bgi),var(--bg);background-attachment:fixed;background-repeat:no-repeat}
+:root[data-tab=wg]{--g1:#C7F1E3;--g2:#BDE7F4;--g3:#D9F6CF;--glow:rgba(255,255,255,.8)}
+:root[data-tab=ab]{--g1:#FFE7A3;--g2:#FFD3B3;--g3:#FFF2C8;--glow:rgba(255,255,255,.8)}
+:root[data-tab=tt]{--g1:#D6D0FF;--g2:#C4DAFF;--g3:#EED3FF;--glow:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){
+:root[data-tab=wg]:not([data-theme=light]){--g1:#06312F;--g2:#0A2A45;--g3:#0B3B2E;--glow:rgba(94,234,212,.14)}
+:root[data-tab=ab]:not([data-theme=light]){--g1:#3A2606;--g2:#3D1F12;--g3:#2E2A08;--glow:rgba(251,191,36,.14)}
+:root[data-tab=tt]:not([data-theme=light]){--g1:#1F1A52;--g2:#10234F;--g3:#32184F;--glow:rgba(169,164,255,.16)}
+}
+:root[data-tab=wg][data-theme=dark]{--g1:#06312F;--g2:#0A2A45;--g3:#0B3B2E;--glow:rgba(94,234,212,.14)}
+:root[data-tab=ab][data-theme=dark]{--g1:#3A2606;--g2:#3D1F12;--g3:#2E2A08;--glow:rgba(251,191,36,.14)}
+:root[data-tab=tt][data-theme=dark]{--g1:#1F1A52;--g2:#10234F;--g3:#32184F;--glow:rgba(169,164,255,.16)}
+.panel{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 32px -14px rgba(20,33,61,.3)}
+.by{align-self:flex-end;font-size:.7rem;line-height:1;font-weight:600;color:var(--muted);margin:-2px 2px -4px}
+.tabs{grid-template-columns:repeat(4,auto)}
+:root[data-tab=home]{--g1:#D7E4FF;--g2:#E3D9FF;--g3:#FFE0EC;--glow:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){:root[data-tab=home]:not([data-theme=light]){--g1:#0F1B3F;--g2:#1D1747;--g3:#3A1533;--glow:rgba(143,163,255,.16)}}
+:root[data-tab=home][data-theme=dark]{--g1:#0F1B3F;--g2:#1D1747;--g3:#3A1533;--glow:rgba(143,163,255,.16)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-auto-rows:minmax(min-content,1fr);gap:14px;flex:1 0 auto}
+.hc{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px}
+.hc h3{margin:0;font:800 1.35rem var(--head)}
+.hc p{margin:0;flex:1;color:var(--muted);font-size:.92rem}
+.no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--on-gold);font:800 1.15rem var(--head)}
+.st{font-size:.88rem;overflow-wrap:anywhere}
+.msg{font-size:.85rem;font-weight:600;padding:6px 10px;border-radius:8px}
+.msg.ok{background:color-mix(in srgb,#1F9D78 18%,var(--surface))}
+.msg.err{background:color-mix(in srgb,var(--o) 18%,var(--surface))}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.9rem;cursor:pointer}
+.btn:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+@media (max-width:700px){.tabs{grid-template-columns:repeat(4,1fr)}.tab{padding:6px 4px}.tab b{font-size:.78rem}}
+.grid.nums{grid-template-columns:repeat(5,1fr)}
+.numbtn{position:relative;min-height:84px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);color:var(--brand);font:800 clamp(2rem,6vw,4.5rem)/1 var(--head);transition:border-color .15s,transform .1s}
+.numbtn:hover{border-color:var(--brand)}
+.numbtn:active{transform:scale(.97)}
+.numbtn.done::after{content:"✓";position:absolute;top:8px;right:12px;font:700 1rem var(--body);color:var(--muted)}
+.pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bgi),var(--bg);background-repeat:no-repeat}
+.pop-in{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,28px);max-width:100%}
+.pop-no{color:var(--muted);font-weight:700;font-size:clamp(.95rem,2vw,1.35rem)}
+.pop-w{font:800 clamp(2.6rem,min(13vw,18vh),10rem)/1.05 var(--head);color:var(--ink);overflow-wrap:break-word;max-width:100%}
+.pop-w.long{font-size:clamp(1.9rem,min(7vw,12vh),5.5rem)}
+.pop-c{font-style:normal;font-weight:800;font-size:clamp(1.1rem,3vw,2.2rem);background:var(--gold);color:var(--on-gold);padding:6px 22px;border-radius:14px}
+.exit{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));padding:10px 26px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:1.1rem}
+@media (max-width:900px){.grid.nums{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.grid.nums{grid-template-columns:repeat(3,1fr)}}
+h1{font-size:1.7rem}
+.row-q .q{font-size:1.05rem}
+.row-q .ans{font-size:1.2rem}
+.cell .q{font-size:.95rem}
+.cell .ans{font-size:1.05rem}
+.cell em{font-size:1.2rem}
+.numbtn{font-size:4.5rem}
+.pop-no{font-size:1.35rem}
+.pop-w{font-size:min(10rem,calc(var(--sh,7px)*18),calc(var(--sw,12.8px)*13))}
+.pop-w.long{font-size:min(5.5rem,calc(var(--sh,7px)*12),calc(var(--sw,12.8px)*7))}
+.pop-c{font-size:2.2rem}
+.pop-in{gap:28px}
+.home.five{grid-template-columns:repeat(5,1fr)}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.fld input{font:inherit;font-weight:400;font-size:.95rem;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+.hc.dl{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.hc.dl p{color:inherit;opacity:.9}
+.hc.dl .msg{color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--on-gold)}
+.grid.nums{grid-template-columns:repeat(3,1fr)}
+.numbtn{font-size:7rem}
+
+/* fit one screen: nothing scrolls, text scales down until every panel fits */
+.panel{overflow:hidden}
+.rail{gap:.3rem 1rem;padding-bottom:.4rem;margin-bottom:.4rem}
+.row{gap:.2rem}
+.chip{padding:.1rem .45rem;font-size:.78rem;border-radius:.45rem}
+.chip.lt{width:1.9rem;height:1.9rem;padding:0}
+.grid,.list,.board,.home{flex:1 1 0;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.cell,.row-q,.card,.hc,.numbtn{min-height:0;overflow:hidden}
+/* jury: larger question + answer text (Alphabucks, Tic Tac Toe) */
+.row-q .q{font-size:1.6rem;line-height:1.2;font-weight:600}
+.row-q .ans{font-size:1.7rem}
+.row-q .qt em{font-size:1.1rem}
+.cell .q{font-size:1.35rem;line-height:1.2;font-weight:600}
+.cell .ans{font-size:1.9rem;font-weight:900}
+.cell{gap:.25rem}
+/* read-aloud buttons */
+.rw{display:grid;grid-template-columns:1fr 56px;gap:8px;min-height:0}
+.rw>.row-q{min-width:0}
+.cw{position:relative;display:flex;min-height:0}
+.cw>.cell{flex:1;min-width:0}
+.spk{display:grid;place-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--brand);font-size:1.5rem;line-height:1;transition:background .15s,color .15s}
+.spk:hover{background:color-mix(in srgb,var(--brand) 14%,var(--surface))}
+.spk.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.spk[disabled]{opacity:.4;cursor:not-allowed}
+.cw .spk{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.cw .cell .ans{max-width:calc(100% - 52px)}
+.vinfo{font-size:.78rem;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="by">Created by: I Wayan Sudiana</div><header><h1 id="h1"></h1><nav class="tabs" id="tabs" role="tablist" aria-label="Kegiatan"></nav><button class="ghost" id="fs" type="button">Layar penuh</button></header><main id="app"></main></div>
+<script type="application/json" id="seed">{"wg":[[{"w":"Passport","c":"Tourism"},{"w":"Singer","c":"Music"},{"w":"Discount","c":"Shopping & Stores"}],[{"w":"Milk","c":"Drink"},{"w":"Driver","c":"Job / Profession"},{"w":"Lion","c":"Animals"}],[{"w":"Restaurant","c":"Building"},{"w":"Badminton","c":"Sports"},{"w":"Sister","c":"Family Members"}],[{"w":"Island","c":"Geography"},{"w":"Forest","c":"Weather & Nature"},{"w":"Patient","c":"Hospitals"}],[{"w":"Lesson","c":"Education"},{"w":"Chicken","c":"Food"},{"w":"Watermelon","c":"Fruits"}],[{"w":"Classroom","c":"School"},{"w":"Clock","c":"Time & Seasons"},{"w":"History","c":"General Knowledge"}],[{"w":"Foot","c":"Body Parts"},{"w":"Traveling","c":"Hobbies & Leisure"},{"w":"Robot","c":"Technology"}],[{"w":"Bus","c":"Transportations"},{"w":"Wardrobe","c":"Furniture"},{"w":"Watch","c":"Clothing & Accessories"}],[{"w":"Garage","c":"House Room"},{"w":"Souvenir","c":"Tourism"},{"w":"Concert","c":"Music"}],[{"w":"Mall","c":"Shopping & Stores"},{"w":"Juice","c":"Drink"},{"w":"Chef","c":"Job / Profession"}],[{"w":"Eagle","c":"Animals"},{"w":"Bridge","c":"Building"},{"w":"Swimming","c":"Sports"}],[{"w":"Grandmother","c":"Family Members"},{"w":"Desert","c":"Geography"},{"w":"Cloud","c":"Weather & Nature"}],[{"w":"Doctor","c":"Hospitals"},{"w":"Graduation","c":"Education"},{"w":"Noodle","c":"Food"}],[{"w":"Grape","c":"Fruits"},{"w":"Backpack","c":"School"},{"w":"Calendar","c":"Time & Seasons"}]],"wgn":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],"ab":[{"l":"A","codes":["A1"],"sets":[[{"c":"","q":"The capital city of Maluku in Indonesia","a":"Ambon"},{"c":"","q":"A European country with Vienna as its capital","a":"Austria"},{"c":"","q":"Creamy green fruit with a large seed inside","a":"Avocado"},{"c":"","q":"A spiky plant whose gel soothes sunburn","a":"Aloe vera/Aloe"},{"c":"","q":"A cloth worn over the front of your clothes while cooking","a":"Apron"},{"c":"","q":"The month that comes after March","a":"April"},{"c":"","q":"Fictional character who finds a magic lamp with a genie.","a":"Aladdin"},{"c":"","q":"A person who travels into space","a":"Astronaut"},{"c":"","q":"A place where you can see fish and sharks behind glass","a":"Aquarium"},{"c":"","q":"A sport where you shoot arrows at a target","a":"Archery"}]]},{"l":"B","codes":["B1"],"sets":[[{"c":"","q":"An Asian country with Dhaka as its capital","a":"Bangladesh"},{"c":"","q":"A flying mammal that sleeps upside down","a":"Bat"},{"c":"","q":"A person who makes coffee at a cafe","a":"Barista"},{"c":"","q":"A tall plant that giant pandas eat","a":"Bamboo"},{"c":"","q":"A sport where you shoot a ball through a hoop","a":"Basketball"},{"c":"","q":"A tool with bristles for sweeping the floor","a":"Broom"},{"c":"","q":"A structure built over a river so people can cross","a":"Bridge"},{"c":"","q":"The capital city of West Java","a":"Bandung"},{"c":"","q":"Very young child who cannot yet walk or talk.","a":"Baby"},{"c":"","q":"A hard white part of your skeleton","a":"Bone"}]]},{"l":"C","codes":["C1"],"sets":[[{"c":"","q":"The capital city of Denmark","a":"Copenhagen"},{"c":"","q":"Fairy-tale princess who loses a glass slipper at midnight.","a":"Cinderella"},{"c":"","q":"Desert mammal with one or two humps on its back.","a":"Camel"},{"c":"","q":"A black bird known for cawing","a":"Crow"},{"c":"","q":"A brown insect that hides in dirty kitchens","a":"Cockroach"},{"c":"","q":"Two sticks used for eating in East Asia","a":"Chopsticks/Chopstick"},{"c":"","q":"A large fortress where kings and queens lived","a":"Castle"},{"c":"","q":"A person who builds with wood","a":"Carpenter"},{"c":"","q":"A strategic board game with kings, queens, and pawns","a":"Chess"},{"c":"","q":"A white fluffy thing floating in the sky","a":"Cloud"}]]},{"l":"D","codes":["D1"],"sets":[[{"c":"","q":"The capital city of Ireland","a":"Dublin"},{"c":"","q":"A sweet fried ring-shaped snack with a hole","a":"Donut/Doughnut"},{"c":"","q":"A small white flower with a yellow center","a":"Daisy"},{"c":"","q":"Small drops of water found on grass in the morning","a":"Dew"},{"c":"","q":"A building where students live at a school","a":"Dormitory/Dorm"},{"c":"","q":"The part of a room you open to enter","a":"Door"},{"c":"","q":"A one-piece garment worn by women and girls","a":"Dress"},{"c":"","q":"A very hard sparkling gem used in rings","a":"Diamond"},{"c":"","q":"Famous Japanese robotic cat from the future","a":"Doraemon"},{"c":"","q":"A mythical fire-breathing flying reptile","a":"Dragon"}]]},{"l":"E","codes":["E1"],"sets":[[{"c":"","q":"Baltic country in northern Europe","a":"Estonia"},{"c":"","q":"A big flightless Australian bird","a":"Emu"},{"c":"","q":"The tree whose leaves koalas eat","a":"Eucalyptus"},{"c":"","q":"The energy that powers lights and phones","a":"Electricity"},{"c":"","q":"An office of one country’s officials in another country","a":"Embassy"},{"c":"","q":"Machine that powers a car, plane, or train","a":"Engine"},{"c":"","q":"A sudden shaking of the ground","a":"Earthquake"},{"c":"","q":"A bright green precious stone","a":"Emerald"},{"c":"","q":"The joint in the middle of your arm","a":"Elbow"},{"c":"","q":"A message sent through the internet to an inbox","a":"Email"}]]},{"l":"F","codes":["F1"],"sets":[[{"c":"","q":"The shortest month of the year","a":"February"},{"c":"","q":"The day before Saturday","a":"Friday"},{"c":"","q":"A glowing insect that lights up at night","a":"Firefly"},{"c":"","q":"The colorful part of a plant that bees visit","a":"Flower"},{"c":"","q":"Major global social media platform.","a":"Facebook"},{"c":"","q":"A person who puts out fires","a":"Firefighter"},{"c":"","q":"A large area full of trees","a":"Forest"},{"c":"","q":"Machine with spinning blades that blows cool air","a":"Fan"},{"c":"","q":"Preserved remains or prints of ancient plants or animals in rock","a":"Fossil"},{"c":"","q":"Tropical island nation in the South Pacific Ocean","a":"Fiji"}]]},{"l":"G","codes":["G1"],"sets":[[{"c":"","q":"A huge system of billions of stars like the Milky Way","a":"Galaxy"},{"c":"","q":"European country famous for Berlin, cars, and football","a":"Germany"},{"c":"","q":"A tropical fruit with pink flesh and many seeds","a":"Guava"},{"c":"","q":"Round model of Earth showing continents and oceans","a":"Globe"},{"c":"","q":"Person who shows tourists around unfamiliar places","a":"Guide"},{"c":"","q":"A farm animal with horns and a small beard","a":"Goat"},{"c":"","q":"A football player wearing a different jersey from the other 10 players.","a":"Goalkeeper"},{"c":"","q":"Small round green or purple fruit growing in bunches","a":"Grape"},{"c":"","q":"The spirit of a dead person that haunts houses","a":"Ghost"},{"c":"","q":"The head of a province.","a":"Governer"}]]},{"l":"H","codes":["H1"],"sets":[[{"c":"","q":"A Caribbean country that shares an island with the Dominican Republic","a":"Haiti"},{"c":"","q":"The US island state with volcanoes and hula dancing","a":"Hawaii"},{"c":"","q":"The organ that pumps blood","a":"Heart"},{"c":"","q":"A sharp-eyed bird of prey","a":"Hawk"},{"c":"","q":"Building where a person or family lives","a":"House"},{"c":"","q":"A powerful tropical storm with strong winds","a":"Hurricane"},{"c":"","q":"Large four-legged animal ridden by people or used to pull carts","a":"Horse"},{"c":"","q":"Person who tracks and catches wild animals","a":"Hunter"},{"c":"","q":"A married man, from his wife’s point of view","a":"Husband"},{"c":"","q":"A place where travelers pay to stay overnight","a":"Hotel"}]]},{"l":"I","codes":["I1"],"sets":[[{"c":"","q":"The largest city in Turkey, split between Europe and Asia","a":"Istanbul"},{"c":"","q":"A Middle Eastern country with Tehran as its capital","a":"Iran"},{"c":"","q":"Colored liquid inside a pen","a":"Ink"},{"c":"","q":"Person who creates a brand-new machine, tool, or device.","a":"Inventor"},{"c":"","q":"Tool used for science work or played to make music.","a":"Instrument"},{"c":"","q":"Frozen water that is cold and solid","a":"Ice"},{"c":"","q":"A small hotel in the countryside or a pub","a":"Inn"},{"c":"","q":"A card that asks guests to come to a party","a":"Invitation"},{"c":"","q":"A chemical element used as an antiseptic, symbol I","a":"Iodine"},{"c":"","q":"The worldwide network that connects computers","a":"Internet"}]]},{"l":"J","codes":["J1"],"sets":[[{"c":"","q":"The holy city for Jews, Christians, and Muslims","a":"Jerusalem"},{"c":"","q":"A Middle Eastern country with the ancient city of Petra","a":"Jordan"},{"c":"","q":"The month after June","a":"July"},{"c":"","q":"A thick, hot, wet forest full of vines and animals","a":"Jungle"},{"c":"","q":"Short outer coat worn to keep warm","a":"Jacket"},{"c":"","q":"Casual trousers made from sturdy blue denim cloth","a":"Jeans"},{"c":"","q":"Large spotted wild cat native to the Americas","a":"Jaguar"},{"c":"","q":"The bone that holds your lower teeth","a":"Jaw"},{"c":"","q":"Soft, umbrella-shaped sea creature with stinging tentacles","a":"Jellyfish"},{"c":"","q":"Person who writes news stories for newspapers, TV, or websites","a":"Journalist"}]]},{"l":"K","codes":["K1"],"sets":[[{"c":"","q":"The capital city of Ukraine","a":"Kyiv/Kiev"},{"c":"","q":"An Indonesian island home to giant lizards","a":"Komodo"},{"c":"","q":"Famous beach and tourist town in Bali","a":"Kuta"},{"c":"","q":"Male monarch who rules a kingdom","a":"King"},{"c":"","q":"Spicy fermented cabbage from Korea","a":"Kimchi"},{"c":"","q":"A narrow boat paddled with a double-bladed paddle","a":"Kayak"},{"c":"","q":"A popular beach in Bali near the airport","a":"Kuta"},{"c":"","q":"An oil-rich Gulf country with Kuwait City as capital","a":"Kuwait"},{"c":"","q":"Singing along to a song with lyrics on a screen","a":"Karaoke"},{"c":"","q":"The joint in the middle of your leg","a":"Knee"}]]},{"l":"L","codes":["L1"],"sets":[[{"c":"","q":"Landlocked Southeast Asian country along the Mekong River","a":"Laos"},{"c":"","q":"A red sea creature with big claws that is often boiled","a":"Lobster"},{"c":"","q":"A tool you climb to reach high places","a":"Ladder"},{"c":"","q":"Indonesian island located just east of Bali","a":"Lombok"},{"c":"","q":"A bright flash in the sky during a storm","a":"Lightning"},{"c":"","q":"A sacred water flower that grows in ponds in Asia","a":"Lotus"},{"c":"","q":"A small red fruit with rough skin and sweet white flesh","a":"Lychee/Litchi"},{"c":"","q":"The ancient language of the Romans","a":"Latin"},{"c":"","q":"The red parts of your mouth","a":"Lips/Lip"},{"c":"","q":"A person who watches over swimmers at the beach","a":"Lifeguard"}]]},{"l":"M","codes":["M1"],"sets":[[{"c":"","q":"A North American country famous for tacos","a":"Mexico"},{"c":"","q":"The capital city of Spain","a":"Madrid"},{"c":"","q":"A huge deer with wide flat antlers","a":"Moose"},{"c":"","q":"A small insect whose bite can cause dengue","a":"Mosquito"},{"c":"","q":"The natural object that orbits the Earth at night","a":"Moon"},{"c":"","q":"A fungus with a cap that grows in damp places","a":"Mushroom"},{"c":"","q":"Your female parent","a":"Mother/Mom/Mum"},{"c":"","q":"Warm gloves with no separate fingers","a":"Mittens/Mitten"},{"c":"","q":"A person who plays or composes music","a":"Musician"},{"c":"","q":"A glass you look into to see yourself","a":"Mirror"}]]},{"l":"N","codes":["N1"],"sets":[[{"c":"","q":"The capital city of Cyprus","a":"Nicosia"},{"c":"","q":"An island country with Wellington as its capital","a":"New Zealand"},{"c":"","q":"A small bird famous for singing at night","a":"Nightingale"},{"c":"","q":"A cloth or paper for wiping your mouth during meals","a":"Napkin"},{"c":"","q":"Long, thin strip of dough boiled in water or soup.","a":"Noodle"},{"c":"","q":"A metal pin hammered into wood","a":"Nail"},{"c":"","q":"A person who lives next door","a":"Neighbor/Neighbour"},{"c":"","q":"The scientist who discovered gravity after an apple fell","a":"Newton/Isaac Newton"},{"c":"","q":"A streaming service with a red logo","a":"Netflix"},{"c":"","q":"Indonesian island off North Sumatra famous for its stone jumping","a":"Nias"}]]},{"l":"O","codes":["O1"],"sets":[[{"c":"","q":"The region that includes Australia and New Zealand","a":"Oceania"},{"c":"","q":"A red-haired ape from Borneo and Sumatra","a":"Orangutan"},{"c":"","q":"The largest bird in the world, which cannot fly","a":"Ostrich"},{"c":"","q":"A kitchen machine used to bake and roast","a":"Oven"},{"c":"","q":"A long warm coat worn over other clothes","a":"Overcoat"},{"c":"","q":"A building where people sit at desks and use computers to work","a":"Office"},{"c":"","q":"The tenth month of the year","a":"October"},{"c":"","q":"An English city with a famous old university","a":"Oxford"},{"c":"","q":"A green spot with water in the middle of a desert","a":"Oasis"},{"c":"","q":"A person who tests eyes and sells glasses","a":"Optician"}]]},{"l":"P","codes":["P1"],"sets":[[{"c":"","q":"Major coastal city in Western Australia","a":"Perth"},{"c":"","q":"The dwarf planet once counted as the ninth planet","a":"Pluto"},{"c":"","q":"A tropical tree with a tall trunk and large leaves on top","a":"Palm"},{"c":"","q":"The study of energy, force, and motion","a":"Physics"},{"c":"","q":"An Italian food that includes spaghetti and macaroni","a":"Pasta"},{"c":"","q":"The son of a king and queen","a":"Prince"},{"c":"","q":"A tool for gripping and bending wire","a":"Pliers"},{"c":"","q":"An ancient triangular tomb in Egypt","a":"Pyramid"},{"c":"","q":"An egg-laying mammal with a duck-like bill","a":"Platypus"},{"c":"","q":"A booklet you need for international travel","a":"Passport"}]]},{"l":"R","codes":["R1"],"sets":[[{"c":"","q":"An Eastern European country with Bucharest as its capital","a":"Romania"},{"c":"","q":"A small bird with a red breast","a":"Robin"},{"c":"","q":"A venomous snake with a noisy tail","a":"Rattlesnake"},{"c":"","q":"A small red berry that grows on thorny bushes","a":"Raspberry"},{"c":"","q":"A small red root vegetable with a peppery taste","a":"Radish"},{"c":"","q":"An official who controls a football match","a":"Referee"},{"c":"","q":"A dense tropical forest with heavy rain","a":"Rainforest"},{"c":"","q":"A Japanese noodle soup","a":"Ramen"},{"c":"","q":"A garden tool used to gather fallen leaves","a":"Rake"},{"c":"","q":"A music style with rhymed spoken lyrics","a":"Rap"}]]},{"l":"S","codes":["S1"],"sets":[[{"c":"","q":"A desert kingdom that has Mecca and Medina","a":"Saudi Arabia"},{"c":"","q":"A big sea predator with a fin and sharp teeth","a":"Shark"},{"c":"","q":"An elegant white bird that glides on lakes","a":"Swan"},{"c":"","q":"An eating tool used for soup and cereal","a":"Spoon"},{"c":"","q":"A sport where you move through water with strokes","a":"Swimming"},{"c":"","q":"The hottest season of the year","a":"Summer"},{"c":"","q":"White frozen flakes that fall in winter","a":"Snow"},{"c":"","q":"The outer covering of your body","a":"Skin"},{"c":"","q":"A big arena where football matches are held","a":"Stadium"},{"c":"","q":"Japanese rice rolls with raw fish","a":"Sushi"}]]},{"l":"T","codes":["T1"],"sets":[[{"c":"","q":"A country between Europe and Asia with Ankara as its capital","a":"Turkey"},{"c":"","q":"A soft cuddly bear toy for children","a":"Teddy bear"},{"c":"","q":"An insect that eats wood and builds mounds","a":"Termite"},{"c":"","q":"A sticky strip used for sealing and wrapping","a":"Tape"},{"c":"","q":"A small sweet citrus similar to a mandarin","a":"Tangerine"},{"c":"","q":"A Dutch spring flower shaped like a cup","a":"Tulip"},{"c":"","q":"A pot for brewing and pouring tea","a":"Teapot"},{"c":"","q":"A big silvery fish often sold in cans","a":"Tuna"},{"c":"","q":"An underground passage for cars or trains","a":"Tunnel"},{"c":"","q":"The day after Monday","a":"Tuesday"}]]},{"l":"U","codes":["U1"],"sets":[[{"c":"","q":"A South American country with Montevideo as its capital","a":"Uruguay"},{"c":"","q":"A small stick used to store and move computer files","a":"USB/USB flash drive/Flash drive"},{"c":"","q":"The bone in your forearm opposite the radius","a":"Ulna"},{"c":"","q":"A person who shows guests to their seats","a":"Usher"},{"c":"","q":"A radioactive element used for nuclear power","a":"Uranium"},{"c":"","q":"A US state with Salt Lake City as its capital","a":"Utah"},{"c":"","q":"A mountain range dividing Europe and Asia in Russia","a":"Ural Mountains/Urals/Ural"},{"c":"","q":"A spiny round creature that lives on the sea floor","a":"Urchin/Sea urchin"},{"c":"","q":"The floor above where you are standing in a house","a":"Upstairs"},{"c":"","q":"The London metro system, also called the Tube","a":"Underground"}]]},{"l":"V","codes":["V1"],"sets":[[{"c":"","q":"The smallest country in the world, home of the Pope","a":"Vatican City/Vatican"},{"c":"","q":"A poisonous snake with long fangs","a":"Viper"},{"c":"","q":"A nutrient like C or D found in fruits and vegetables","a":"Vitamin"},{"c":"","q":"The letters A, E, I, O, and U","a":"Vowel/Vowels"},{"c":"","q":"A soft, smooth, thick cloth","a":"Velvet"},{"c":"","q":"A machine that sells snacks and drinks for coins","a":"Vending machine"},{"c":"","q":"A stamp or permit that lets you enter a foreign country","a":"Visa"},{"c":"","q":"A climbing plant with long stems like grapes","a":"Vine"},{"c":"","q":"The capital city of Laos","a":"Vientiane"},{"c":"","q":"A luxurious holiday home, popular in Bali","a":"Villa"}]]},{"l":"W","codes":["W1"],"sets":[[{"c":"","q":"The capital city of New Zealand","a":"Wellington"},{"c":"","q":"A bird that pecks holes in trees","a":"Woodpecker"},{"c":"","q":"A soft legless creature that lives in soil","a":"Worm"},{"c":"","q":"A white board that teachers write on with markers","a":"Whiteboard"},{"c":"","q":"Water falling from a high cliff","a":"Waterfall"},{"c":"","q":"A magician with a long beard and a wand","a":"Wizard"},{"c":"","q":"A married woman, from her husband’s point of view","a":"Wife"},{"c":"","q":"The coldest season of the year","a":"Winter"},{"c":"","q":"A tool for tightening and loosening bolts","a":"Wrench"},{"c":"","q":"A sea mammal with long tusks and whiskers","a":"Walrus"}]]}],"tt":[{"name":"Pack 1","cells":[{"c":"Country","i":"J","q":"The Land of the Rising Sun","a":"Japan"},{"c":"World City","i":"S","q":"Australian city famous for its harbor bridge and opera house","a":"Sydney"},{"c":"Bird","i":"C","q":"Farm bird kept for its eggs and meat","a":"Chicken"},{"c":"Country","i":"I","q":"Country famous for pizza and pasta","a":"Italy"},{"c":"Insect","i":"A","q":"Tiny crawling insect that lives in large colonies","a":"Ant"},{"c":"Social Media","i":"Y","q":"Popular online video-sharing platform with a red play-button logo","a":"YouTube"},{"c":"Capital","i":"P","q":"The capital city of France","a":"Paris"},{"c":"Capital","i":"L","q":"The capital city of the UK","a":"London"},{"c":"City","i":"O","q":"Capital city of Norway.","a":"Oslo"},{"c":"Bird","i":"E","q":"A large bird of prey known for its sharp eyesight and strong talons","a":"Eagle"},{"c":"City","i":"R","q":"Capital city of Saudi Arabia","a":"Riyadh"},{"c":"Entertainment","i":"D","q":"Famous Japanese robotic cat from the future","a":"Doraemon"},{"c":"World City","i":"T","q":"The capital city of Japan, known as the most populated metropolitan area in the world","a":"Tokyo"},{"c":"Technology","i":"Z","q":"Popular video-conferencing app used for online classes and meetings","a":"Zoom"},{"c":"Thing At Home","i":"B","q":"Furniture with four legs used for sleeping","a":"Bed"},{"c":"Technology","i":"F","q":"Famous Italian luxury sports car brand","a":"Ferrari"}]},{"name":"Pack 2","cells":[{"c":"Clothe & Accessory","i":"U","q":"Matching set of clothes worn by students, soldiers, or workers","a":"Uniform"},{"c":"Entertainment","i":"V","q":"Mythical creature that drinks blood and avoids sunlight","a":"Vampire"},{"c":"Country","i":"Q","q":"Wealthy Middle Eastern country that hosted the 2022 World Cup","a":"Qatar"},{"c":"Country Iconic Animal","i":"K","q":"The national animal of Australia, known for hopping on two legs","a":"Kangaroo"},{"c":"Animal","i":"Z","q":"African wild horse with black-and-white stripes","a":"Zebra"},{"c":"Nature","i":"R","q":"Colorful arch in the sky caused by sunlight shining through raindrops","a":"Rainbow"},{"c":"Sport","i":"T","q":"Game where you hit a yellow ball over a net","a":"Tennis"},{"c":"Vegetable","i":"C","q":"Orange root vegetable that rabbits love","a":"Carrot"},{"c":"Food","i":"S","q":"Two slices of bread with meat, cheese, or vegetables between them","a":"Sandwich"},{"c":"Building","i":"B","q":"Structure built over a river, road, or valley so people can cross.","a":"Bridge"},{"c":"Technology","i":"M","q":"Device that makes a voice or sound louder","a":"Microphone"},{"c":"Vegetable","i":"P","q":"Starchy root vegetable used to make fries","a":"Potato"},{"c":"Restaurant","i":"A","q":"Food items eaten at the very start of a meal","a":"Appetizer"},{"c":"Myth","i":"G","q":"Giant human-like monster found in fairy tales","a":"Giant"},{"c":"Currency Unit","i":"Y","q":"The currency unit used in Japan","a":"Yen"},{"c":"Body Part","i":"H","q":"Organ that pumps blood","a":"Heart"}]},{"name":"Pack 3","cells":[{"c":"Currency Unit","i":"E","q":"The currency unit used in most European countries","a":"Euro"},{"c":"Profession","i":"F","q":"A person who stops fires","a":"Firefighter"},{"c":"Body Part","i":"L","q":"Two organs used for breathing air","a":"Lungs"},{"c":"Profession","i":"O","q":"Specialist who makes and fits eyeglasses and contact lenses","a":"Optician"},{"c":"Time","i":"J","q":"Seventh month of the year","a":"July"},{"c":"Mammal","i":"C","q":"Large mammal with a thick neck and two humps","a":"Camel"},{"c":"World City","i":"S","q":"City state in Southeast Asia known for the Merlion","a":"Singapore"},{"c":"Thing At Home","i":"P","q":"Soft object for your head when sleeping","a":"Pillow"},{"c":"Domestic Animal","i":"D","q":"Loyal domestic pet used for guarding houses","a":"Dog"},{"c":"Indigenous People","i":"A","q":"Original native inhabitants of Australia","a":"Aborigines"},{"c":"Weather And Season","i":"R","q":"Colorful arch in the sky after rain","a":"Rainbow"},{"c":"Sport","i":"LM","q":"Famous Argentine football star who won the 2022 World Cup","a":"Lionel Messi"},{"c":"Country","i":"W","q":"Capital city of New Zealand","a":"Wellington"},{"c":"Entertainment","i":"KK","q":"Giant movie monster gorilla that climbs the Empire State Building","a":"King Kong"},{"c":"Technology","i":"H","q":"Major Japanese manufacturer of cars and motorcycles","a":"Honda"},{"c":"Social Media","i":"I","q":"Platform famous for sharing photos and reels","a":"Instagram"}]}],"meta":{"t":"Bisma English Quiz","s":"Jury’s Manual · data kustom · kode TTT NFRPK · WG DTAJD · AB 1DJWV"}}</script>
+<script id="main-js">
+
+let D=JSON.parse(document.getElementById('seed').textContent);
+const app=document.getElementById('app'),tabsEl=document.getElementById('tabs');
+const MAKER=false;
+const S={tab:'home',g:0,s:0,l:0,as:0,p:0,ans:true,m:{}};
+try{const r=localStorage.getItem('bisma-jury-v1');if(r){const o=JSON.parse(r);if(o&&o.m)S.m=o.m}}catch(e){}
+const save=()=>{try{localStorage.setItem('bisma-jury-v1',JSON.stringify({m:S.m}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b=(a,v)=>`data-a="${a}" data-v="${v}"`;
+const mk=k=>S.m[k]||0;
+const sum=(arr,n)=>arr.slice(0,n).reduce((t,x)=>t+x.length,0);
+const TABS=()=>[['home','Home',MAKER?'Pengaturan game':'Pilih kegiatan'],['wg','Word Guessing',`${D.wg.length} paket · 3 kata per paket`],['ab','Alphabucks',`${D.ab.length} huruf · 10 soal per paket`],['tt','Tic Tac Toe',`${D.tt.length} paket · papan 4×4`]];
+const chip=(label,a,v,on,cls='')=>`<button class="chip ${cls}${on?' on':''}" ${b(a,v)} aria-pressed="${on}">${label}</button>`;
+const ansBtn=()=>`<button class="ghost" ${b('ans',1)} aria-pressed="${S.ans}">Jawaban: ${S.ans?'tampil':'sembunyi'}</button>`;
+const pn=i=>(D.wgn&&D.wgn[i])||i+1,cd=(L,i)=>(L.codes&&L.codes[i])||L.l+(i+1);
+const reset=pre=>`<button class="ghost" ${b('reset',pre)}>Reset tanda</button>`;
+
+function vWG(){
+  const pk=D.wg[S.g]||[],pre=`wg.${S.g}.`;
+  const done=pk.filter((_,i)=>mk(pre+i)).length;
+  return `<div class="rail"><div><span class="lbl">Paket kata</span><div class="row">${D.wg.map((p,i)=>chip(pn(i),'g',i,i===S.g,'lt')).join('')}</div></div></div>
+  <div class="bar"><h2>Paket ${pn(S.g)}</h2><span class="hint">Klik nomor untuk menampilkan kata di layar penuh.</span><span class="meta">${done}/${pk.length} dibuka</span>${reset(pre)}</div>
+  <div class="grid nums">${pk.map((x,i)=>`<button class="numbtn${mk(pre+i)?' done':''}" ${b('word',i)} aria-label="Kata nomor ${i+1}">${i+1}</button>`).join('')}</div>`;
+}
+
+/* ---- read clue aloud (Web Speech API): Alphabucks = female voice, Tic Tac Toe = male voice ---- */
+const VN={f:['Jenny','Aria','Sonia','Libby','Michelle','Ava','Emma','Samantha','Zira','Google US English','Google UK English Female','Karen','Tessa','Susan','Hazel','Female'],m:['Guy','Ryan','Davis','Christopher','Eric','Roger','Brian','Andrew','Steffan','David','Mark','Daniel','Alex','Google UK English Male','Fred','Arthur','Oliver','Thomas','Male']};
+const VG={ab:'f',tt:'m'},VC={};let SPK=null,SPB=null;
+const synth=(()=>{try{return window.speechSynthesis||null}catch(e){return null}})();
+function pickVoice(g){
+  if(VC[g])return VC[g];
+  let vs=[];try{vs=synth?synth.getVoices()||[]:[]}catch(e){}
+  vs=vs.filter(v=>/^en/i.test(v.lang));if(!vs.length)return null;
+  const L=VN[VG[g]];let best=null,bs=-1;
+  vs.forEach(v=>{const ix=L.findIndex(n=>v.name.toLowerCase().includes(n.toLowerCase()));if(ix<0)return;
+    const sc=(/natural|neural|online/i.test(v.name)?100:0)+(L.length-ix)+(/en-US/i.test(v.lang)?5:/en-GB/i.test(v.lang)?3:0);if(sc>bs){bs=sc;best=v}});
+  const r={v:best||vs.find(v=>/en-US/i.test(v.lang))||vs[0],exact:!!best};VC[g]=r;return r}
+function vLabel(g){const r=pickVoice(g);const w=VG[g]==='f'?'perempuan':'laki-laki';if(!synth)return'Suara tidak didukung browser ini';return r?`Suara ${w}: ${esc(r.v.name.replace(/^Microsoft\s+|\s+Online.*$|\s+-\s+English.*$/g,''))}${r.exact?'':' (perkiraan)'}`:`Suara ${w}: memuat…`}
+function clean(t){return String(t).replace(/<[^>]*>/g,' ').replace(/_{2,}|\.{3,}|\u2026/g,' blank ').replace(/&/g,' and ').replace(/\s*\/\s*/g,' or ').replace(/\s+/g,' ').trim()}
+function stopSpeak(){try{synth&&synth.cancel()}catch(e){}if(SPB)SPB.classList.remove('on');SPK=SPB=null}
+function speakClue(btn){
+  if(!synth){btn.disabled=true;btn.title='Browser ini tidak mendukung suara';return}
+  const g=btn.dataset.g,i=+btn.dataset.v;
+  const txt=g==='ab'?D.ab[S.l].sets[S.as][i].q:D.tt[S.p].cells[i].q;
+  if(SPB===btn){stopSpeak();return}
+  stopSpeak();
+  const u=new SpeechSynthesisUtterance(clean(txt)),r=pickVoice(g);
+  if(r){u.voice=r.v;u.lang=r.v.lang}else u.lang='en-US';
+  u.rate=.88;u.volume=1;u.pitch=r&&r.exact?1:(VG[g]==='f'?1.25:.75);
+  const done=()=>{if(SPK===u){btn.classList.remove('on');SPK=SPB=null}};
+  u.onend=done;u.onerror=done;SPK=u;SPB=btn;btn.classList.add('on');
+  setTimeout(()=>{try{synth.speak(u)}catch(e){done()}},60)}
+if(synth){const rv=()=>{Object.keys(VC).forEach(k=>delete VC[k]);if(S.tab==='ab'||S.tab==='tt'){const w=SPB&&SPB.dataset;if(!SPK)render()}};try{synth.addEventListener('voiceschanged',rv)}catch(e){synth.onvoiceschanged=rv}}
+
+function vAB(){
+  const L=D.ab[S.l],set=L.sets[S.as],pre=`ab.${S.l}.${S.as}.`;
+  const done=set.filter((_,i)=>mk(pre+i)).length;
+  return `<div class="rail">
+    <div><span class="lbl">Huruf awal</span><div class="row">${D.ab.map((x,i)=>chip(x.l,'l',i,i===S.l,'lt')).join('')}</div></div>
+    <div><span class="lbl">Paket</span><div class="row">${L.sets.map((_,i)=>chip(cd(L,i),'as',i,i===S.as)).join('')}</div></div>
+  </div>
+  <div class="bar"><span class="coin">${L.l}</span><h2>Paket ${cd(L,S.as)}</h2><span class="hint">Klik soal untuk menandai yang sudah dibacakan.</span><span class="meta">${done}/${set.length} selesai</span><span class="vinfo">${vLabel('ab')}</span>${ansBtn()}${reset(pre)}</div>
+  <div class="list${S.ans?'':' hide'}">${set.map((x,i)=>`<div class="rw"><button class="row-q${mk(pre+i)?' done':''}" ${b('mark',pre+i)}><span class="n">${i+1}</span><span class="qt"><em>${esc(x.c)}</em><span class="q">${esc(x.q)}</span></span><span class="ans">${x.a.split(/[\/,]/).filter(s=>s.trim()).map(s=>esc(s.trim())).join('<i>/</i>')}</span></button><button class="spk" ${b('spk',i)} data-g="ab" aria-label="Bacakan soal ${i+1}" title="Bacakan soal">\uD83D\uDD0A</button></div>`).join('')}</div>`;
+}
+
+function vTT(){
+  const P=D.tt[S.p],pre=`tt.${S.p}.`;let x=0,o=0;
+  P.cells.forEach((_,i)=>{const v=mk(pre+i);if(v===1)x++;if(v===2)o++});
+  return `<div class="rail"><div><span class="lbl">Paket</span><div class="row">${D.tt.map((p,i)=>chip(i+1,'p',i,i===S.p,'lt')).join('')}</div></div></div>
+  <div class="bar"><h2>${esc(P.name)}</h2><span class="hint">Klik kotak untuk menandai: X, lalu O, lalu kosong lagi.</span><span class="meta">X ${x} · O ${o}</span><span class="vinfo">${vLabel('tt')}</span>${ansBtn()}${reset(pre)}</div>
+  <div class="board${S.ans?'':' hide'}">${P.cells.map((c,i)=>{const v=mk(pre+i);return `<div class="cw"><button class="cell${v===1?' x':v===2?' o':''}" ${b('cyc',pre+i)}><span class="tag">${v===1?'X':v===2?'O':''}</span><em><b style="font-size:1.5em;margin-right:.3em">${esc(c.i||'')}</b>${esc(c.c)}</em><span class="q">${esc(c.q)}</span><span class="ans">${esc(c.a)}</span></button><button class="spk" ${b('spk',i)} data-g="tt" aria-label="Bacakan soal ${i+1}" title="Bacakan soal">\uD83D\uDD0A</button></div>`}).join('')}</div>`;
+}
+
+
+function applyMeta(){
+  const m=D.meta||{t:'Bisma English Quiz',s:'Jury\u2019s Manual'};
+  document.getElementById('h1').innerHTML=esc(m.t)+(m.s?'<span>'+esc(m.s)+'</span>':'');
+  document.title=(m.t+' '+m.s).trim();
+}
+function vHomeIntro(){
+  const n=d=>d.reduce((t,x)=>t+x.sets.reduce((s,y)=>s+y.length,0),0);
+  const info=[
+    ['wg','1','Word Guessing','Setiap paket berisi 3 kata. Tekan nomor untuk menampilkan kata di layar penuh.',D.wg.reduce((t,p)=>t+p.length,0)+' kata \u00b7 '+D.wg.length+' paket'],
+    ['ab','2','Alphabucks','Soal per paket: setiap paket berisi 10 soal dengan jawaban berawalan huruf yang sama.',n(D.ab)+' soal \u00b7 '+D.ab.length+' huruf'],
+    ['tt','3','Tic Tac Toe','Papan 4\u00d74 per paket. Klik kotak untuk melihat soal, lalu tandai X atau O.',D.tt.length+' paket']
+  ];
+  return `<div class="intro"><div class="intro-t"><h2>Selamat datang</h2><p>Pilih salah satu kegiatan untuk memulai.</p></div><div class="home">${info.map(i=>`<article class="hc"><span class="no">${i[1]}</span><h3>${i[2]}</h3><p>${i[3]}</p><div class="st">${i[4]}</div><div class="acts"><button class="btn" ${b('go',i[0])}>Mulai</button></div></article>`).join('')}</div></div>`;
+}
+function popHTML(){
+  if(!S.pop||S.tab!=='wg')return '';
+  const P=S.pop,pk=D.wg[P.g],x=pk&&pk[P.i];
+  if(!x)return '';
+  const no=P.i+1;
+  return `<div class="pop" role="dialog" aria-modal="true" aria-label="Kata nomor ${no}"><button class="exit" ${b('exit',P.i)}>Exit</button><div class="pop-in"><span class="pop-no">Paket ${pn(P.g)} \u00b7 No. ${no}</span><strong class="pop-w${x.w.length>14?' long':''}">${esc(x.w)}</strong><em class="pop-c">${esc(x.c)}</em></div></div>`;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pop){S.pop=null;render()}});
+function fitContent(){
+  const r=document.documentElement,p=document.querySelector('.panel');if(!p)return;
+  let f=16;r.style.fontSize=f+'px';
+  const over=()=>p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1||Array.from(p.querySelectorAll('.cell,.row-q,.card,.hc,.numbtn')).some(c=>c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1);
+  let n=0;while(over()&&f>7&&n<80){f-=.5;r.style.fontSize=f+'px';n++}
+}
+const V={home:MAKER?vHomeMaker:vHomeIntro,wg:vWG,ab:vAB,tt:vTT};
+function render(){
+  tabsEl.innerHTML=TABS().map(t=>`<button class="tab" role="tab" aria-selected="${S.tab===t[0]}" ${b('tab',t[0])}><b>${t[1]}</b><small>${t[2]}</small></button>`).join('');
+  document.documentElement.dataset.tab=S.tab;
+  app.innerHTML=`<section class="panel">${V[S.tab]()}</section>${popHTML()}`;
+  fitContent();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;
+  const a=t.dataset.a,v=t.dataset.v,n=+v;
+  if(a==='spk'){speakClue(t);return}
+  if(a==='tab'||a==='go'||a==='l'||a==='as'||a==='p'||a==='g'||a==='s')stopSpeak();
+  if(a==='tab'||a==='go')S.tab=v;
+  else if(a==='def')useDefault(v);
+  else if(a==='dl')downloadGame();
+  else if(a==='word'){S.pop={g:S.g,i:n};S.m[`wg.${S.g}.${n}`]=1;save()}
+  else if(a==='exit')S.pop=null;
+  else if(a==='g'){S.g=n;S.s=0}
+  else if(a==='s')S.s=n;
+  else if(a==='l'){S.l=n;S.as=0}
+  else if(a==='as')S.as=n;
+  else if(a==='p')S.p=n;
+  else if(a==='ans')S.ans=!S.ans;
+  else if(a==='mark'){S.m[v]=S.m[v]?0:1;save()}
+  else if(a==='cyc'){S.m[v]=((S.m[v]||0)+1)%3;save()}
+  else if(a==='reset'){Object.keys(S.m).forEach(k=>{if(k.startsWith(v))delete S.m[k]});save()}
+  render();
+  const nf=document.querySelector(`[data-a="${a}"][data-v="${v}"]`);
+  if(nf)nf.focus({preventScroll:true});
+  if(S.pop){const x=document.querySelector('.pop .exit');if(x)x.focus({preventScroll:true})}
+});
+const fs=document.getElementById('fs');
+if(!document.fullscreenEnabled)fs.hidden=true;
+fs.addEventListener('click',()=>{
+  try{
+    const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+    if(p&&p.catch)p.catch(()=>{fs.textContent='Tekan F11'});
+  }catch(e){fs.textContent='Tekan F11'}
+});
+document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Keluar layar penuh':'Layar penuh'});
+/* Tata letak tetap: semua perangkat memakai susunan yang sama, diskalakan memenuhi layar */
+function stripMedia(){
+  for(const sh of Array.from(document.styleSheets)){
+    if(sh.href)continue;
+    let rules;try{rules=sh.cssRules}catch(e){continue}
+    for(let i=rules.length-1;i>=0;i--){
+      const r=rules[i];
+      if(r.type===CSSRule.MEDIA_RULE&&/width|height|pointer/.test(r.conditionText||r.media.mediaText))sh.deleteRule(i);
+    }
+  }
+}
+function fit(){
+  const st=document.querySelector('.wrap');if(!st)return;
+  const W=1280,s=window.innerWidth/W,H=window.innerHeight/s;
+  const cs=getComputedStyle(document.documentElement);
+  const pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  Object.assign(st.style,{position:'fixed',left:'0',top:'0',width:W+'px',height:H+'px',transform:'scale('+s+')',transformOrigin:'0 0',paddingTop:Math.max(10,pt/s)+'px',paddingBottom:Math.max(10,pb/s)+'px'});
+  st.style.setProperty('--sw',(W/100)+'px');
+  st.style.setProperty('--sh',(H/100)+'px');
+}
+stripMedia();fit();applyMeta();
+window.addEventListener('resize',()=>{fit();fitContent()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitContent());
+window.addEventListener('orientationchange',()=>setTimeout(()=>{fit();fitContent()},250));
+render();
+</script>
+</body>
+</html>
